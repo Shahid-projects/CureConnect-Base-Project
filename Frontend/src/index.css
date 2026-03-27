@@ -1,0 +1,109 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #1f2937;
+  background-color: #fafafa;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+}
+
+/* Custom Utilities */
+@layer components {
+  .btn-medical {
+    @apply px-6 py-3 rounded-medical font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply btn-medical bg-medical-600 text-white hover:bg-medical-700 focus:ring-medical-500 shadow-medical;
+  }
+
+  .btn-secondary {
+    @apply btn-medical bg-health-500 text-white hover:bg-health-600 focus:ring-health-500;
+  }
+
+  .btn-outline {
+    @apply btn-medical border-2 border-medical-600 text-medical-600 hover:bg-medical-50 focus:ring-medical-600;
+  }
+
+  .card-medical {
+    @apply bg-white rounded-medical-lg shadow-medical p-6 hover:shadow-medical-lg transition-shadow duration-300;
+  }
+
+  .input-medical {
+    @apply w-full px-4 py-3 border-2 border-gray-200 rounded-medical focus:outline-none focus:border-medical-500 focus:ring-2 focus:ring-medical-200 transition-all duration-300;
+  }
+
+  .badge-medical {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold;
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-medical-600 to-health-500 bg-clip-text text-transparent;
+  }
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Animations */
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideInUp 0.5s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
